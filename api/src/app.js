@@ -2,7 +2,6 @@
 // pour pouvoir être testée avec Supertest sans ouvrir de port.
 import express from 'express';
 import { createStore } from './store.js';
-const inutile = 42;
 
 export function createApp({ dataFile, version = 'dev' }) {
   const store = createStore(dataFile);
