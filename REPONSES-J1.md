@@ -59,3 +59,19 @@ Les tests de l'API sont des tests d'intégration, ils vérifient les routes et l
 Ceux du front sont des tests unitaires, ils vérifient des composants ou fonctions.
 
 
+#### Q11. Citez deux avantages de la pull request par rapport à un push direct sur main, même pour un développeur seul.
+
+Même quand on travaille seul, la pull request permet de lancer automatiquement les tests (CI) sur sa branche avant de toucher à main, ce qui évite de casser le code principal. 
+Elle permet aussi de relire ses propres modifications pour repérer un oubli ou une erreur avant de valider.
+
+#### Q12. Pourquoi le workflow commence-t-il par actions/checkout ?
+Parce que la machine virtuelle lancée par GitHub démarre vide et actions/checkout est un outil qui télécharge automatiquement le code de notre dépôt dessus comme un git clone. Sinon les étapes suivantes ne trouveraient aucun fichier à tester.
+
+#### Q13. Quand le lint a échoué, l'étape « Tests » s'est-elle exécutée ? Pourquoi ?
+Non l'étape "Tests" ne s'est pas exécutée. Les étapes d'un job s'exécutent à la suite et dès que l'une d'elles échoue, le job s'arrête pour éviter de perdre du temps à lancer la suite sur du code déjà cassé.
+
+#### Q14. Décrivez, en 4 étapes, votre démarche face à un pipeline rouge.
+1 - Lire les logs pour comprendre d'ou vient l'erreur 
+2 - Corriger l'erreur dans l'éditeur de code
+3 - Mettre en stage (git add), faire un commit (git commit) puis poussé le code sur le dépot distant (git push)
+4 - Observé les test se relancer et vérifier qu'ils repassent au vert
