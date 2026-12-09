@@ -71,7 +71,7 @@ jobs:
         run: npm test
  
       - name: Build
-        run: npm run build
+      run: npm run build
   e2e:
     name: Tests de bout en bout (Cypress)
     needs: [api, front]                   # ne démarre que si les deux jobs sont verts
