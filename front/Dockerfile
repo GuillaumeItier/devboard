@@ -11,6 +11,10 @@ RUN npm run build
 # Étape 2 : servir les fichiers statiques avec nginx (image finale légère, sans Node)
 FROM nginx:stable-alpine
 RUN apk upgrade --no-cache
-COPY nginx.conf /etc/nginx/conf.d/default.conf
+# Valeurs par défaut, adaptées à docker compose ; Render peut les remplacer
+ENV PORT=80 \
+    API_UPSTREAM=http://api:3000
+# Les fichiers de /etc/nginx/templates sont complétés avec les variables d'environnement au démarrage
+COPY nginx.conf.template /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
 EXPOSE 80
